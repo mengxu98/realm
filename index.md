@@ -1,0 +1,39 @@
+# **realm**
+
+## **Overview**
+
+[realm](https://mengxu98.github.io/realm/) implements **REALM**
+(**R**eciprocal **E**mbedding and **A**ffinity **L**earning on
+**M**anifolds), an iterative manifold learning method for spatial and
+single-cell transcriptomics. The Python package is available in
+[py-realm](https://github.com/mengxu98/py-realm).
+
+![REALM workflow
+diagram](https://raw.githubusercontent.com/mengxu98/figures/main/realm/realm.svg#gh-light-mode-only)![REALM
+workflow
+diagram](https://raw.githubusercontent.com/mengxu98/figures/main/realm/realm-dark.svg#gh-dark-mode-only)
+
+## **Installation**
+
+``` r
+
+if (!require("pak", quietly = TRUE)) install.packages("pak")
+pak::pak("mengxu98/realm")
+```
+
+## **Quick Start**
+
+``` r
+
+library(realm)
+
+# Seurat object (spatial or scRNA-seq)
+obj <- realm(seurat_object, d = 20L)
+
+# Expression matrix (cells x genes) with or without spatial coordinates
+res <- realm(X, coords = coords, d = 20L)
+res <- realm(X, coords = NULL, d = 20L)
+```
+
+Full documentation is available in the [function
+reference](https://mengxu98.github.io/realm/reference/index.html).
