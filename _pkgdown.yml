@@ -1,0 +1,54 @@
+destination: docs
+
+toc:
+  depth: 3
+
+url: https://mengxu98.github.io/realm/
+
+template:
+  bootstrap: 5
+  light-switch: true
+  package: thistemplate
+
+navbar:
+  structure:
+    left:  [reference, news]
+    right: [search, github, mengxu, lightswitch]
+
+  components:
+    github:
+      icon: fab fa-github fa-lg
+      href: https://github.com/mengxu98/realm
+      title: GitHub
+      aria-label: GitHub repository
+
+    mengxu:
+      icon: fas fa-home fa-lg
+      href: https://github.com/mengxu98
+      title: MengXu
+      aria-label: MengXu's GitHub profile
+
+    reference:
+      text: Reference
+      href: reference/index.html
+
+reference:
+
+- subtitle: "Package overview"
+- contents:
+  - realm-package
+  - realm_logo
+  - print.realm_logo
+
+- subtitle: "Manifold learning"
+- contents:
+  - realm
+  - realm.default
+  - realm.Seurat
+
+- subtitle: "Optional utilities"
+- contents:
+  - estimate_spatial_weight
+  - build_local_affinity_graph
+  - diffuse_embedding
+  - check_single_cluster
