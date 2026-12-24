@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="742" height="842" viewBox="141 91 742 842" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
+  <defs>
+    <linearGradient id="porcelain" gradientUnits="userSpaceOnUse" x1="250" y1="222" x2="858" y2="828">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="23%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="55%" stop-color="#f8faff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#eff2f8" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="enamel" gradientUnits="userSpaceOnUse" x1="225" y1="283" x2="802" y2="736">
+      <stop offset="0%" stop-color="#216399" stop-opacity="1" />
+      <stop offset="23%" stop-color="#206594" stop-opacity="1" />
+      <stop offset="50%" stop-color="#206f8c" stop-opacity="1" />
+      <stop offset="77%" stop-color="#207885" stop-opacity="1" />
+      <stop offset="100%" stop-color="#1c8073" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="reflection" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="780" y2="0">
+      <stop offset="0%" stop-color="#79a6d2" stop-opacity="1" />
+      <stop offset="28%" stop-color="#9da6cc" stop-opacity="1" />
+      <stop offset="42%" stop-color="#aba5c9" stop-opacity="1" />
+      <stop offset="70%" stop-color="#8bbec6" stop-opacity="1" />
+      <stop offset="100%" stop-color="#6bc7ac" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="0" y1="438" x2="0" y2="607">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity=".08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".44" />
+    </linearGradient>
+    <radialGradient id="reflected-light-0" gradientUnits="userSpaceOnUse" cx="321" cy="545" r="72">
+      <stop offset="0%" stop-color="#619ed9" stop-opacity=".26" />
+      <stop offset="52%" stop-color="#619ed9" stop-opacity=".12" />
+      <stop offset="100%" stop-color="#619ed9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="reflected-light-1" gradientUnits="userSpaceOnUse" cx="430" cy="550" r="85">
+      <stop offset="0%" stop-color="#9081c1" stop-opacity=".26" />
+      <stop offset="52%" stop-color="#9081c1" stop-opacity=".12" />
+      <stop offset="100%" stop-color="#9081c1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="reflected-light-2" gradientUnits="userSpaceOnUse" cx="548" cy="471" r="92">
+      <stop offset="0%" stop-color="#7487c1" stop-opacity=".26" />
+      <stop offset="52%" stop-color="#7487c1" stop-opacity=".12" />
+      <stop offset="100%" stop-color="#7487c1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="reflected-light-3" gradientUnits="userSpaceOnUse" cx="682" cy="436" r="88">
+      <stop offset="0%" stop-color="#4ecbb0" stop-opacity=".26" />
+      <stop offset="52%" stop-color="#4ecbb0" stop-opacity=".12" />
+      <stop offset="100%" stop-color="#4ecbb0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="return" gradientUnits="userSpaceOnUse" x1="324" y1="407" x2="550" y2="277">
+      <stop offset="0%" stop-color="#4686b3" stop-opacity="1" />
+      <stop offset="38%" stop-color="#4f95b3" stop-opacity="1" />
+      <stop offset="75%" stop-color="#6db6b8" stop-opacity="1" />
+      <stop offset="100%" stop-color="#86bbbc" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="forward" gradientUnits="userSpaceOnUse" x1="481" y1="595" x2="678" y2="476">
+      <stop offset="0%" stop-color="#99b8ca" stop-opacity="1" />
+      <stop offset="41%" stop-color="#7ca9c8" stop-opacity="1" />
+      <stop offset="74%" stop-color="#5c9fbb" stop-opacity="1" />
+      <stop offset="100%" stop-color="#4fa9a1" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="surface" gradientUnits="userSpaceOnUse" x1="234" y1="0" x2="790" y2="0">
+      <stop offset="0%" stop-color="#71a6d7" stop-opacity="1" />
+      <stop offset="12%" stop-color="#80afdd" stop-opacity="1" />
+      <stop offset="24%" stop-color="#9bb2dc" stop-opacity="1" />
+      <stop offset="38%" stop-color="#aaa6cf" stop-opacity="1" />
+      <stop offset="49%" stop-color="#a3abd2" stop-opacity="1" />
+      <stop offset="59%" stop-color="#9eb7d1" stop-opacity="1" />
+      <stop offset="72%" stop-color="#9ccbcf" stop-opacity="1" />
+      <stop offset="84%" stop-color="#8ed7ca" stop-opacity="1" />
+      <stop offset="100%" stop-color="#65cdb5" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="234" y1="0" x2="790" y2="0">
+      <stop offset="0%" stop-color="#205f99" stop-opacity="1" />
+      <stop offset="22%" stop-color="#41649b" stop-opacity="1" />
+      <stop offset="37%" stop-color="#635e98" stop-opacity="1" />
+      <stop offset="55%" stop-color="#53679b" stop-opacity="1" />
+      <stop offset="72%" stop-color="#497f90" stop-opacity="1" />
+      <stop offset="100%" stop-color="#2a917d" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="thickness" gradientUnits="userSpaceOnUse" x1="234" y1="0" x2="790" y2="0">
+      <stop offset="0%" stop-color="#528fc9" stop-opacity="1" />
+      <stop offset="26%" stop-color="#7789bd" stop-opacity="1" />
+      <stop offset="39%" stop-color="#8882b8" stop-opacity="1" />
+      <stop offset="61%" stop-color="#6b8bb0" stop-opacity="1" />
+      <stop offset="85%" stop-color="#5aafa4" stop-opacity="1" />
+      <stop offset="100%" stop-color="#43b6a2" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="511" y1="339" x2="549" y2="481">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".3" />
+      <stop offset="40%" stop-color="#ffffff" stop-opacity=".05" />
+      <stop offset="100%" stop-color="#465597" stop-opacity=".09" />
+    </linearGradient>
+    <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="235" y1="0" x2="790" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".06" />
+      <stop offset="24%" stop-color="#ffffff" stop-opacity=".54" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity=".34" />
+      <stop offset="78%" stop-color="#ffffff" stop-opacity=".65" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".25" />
+    </linearGradient>
+    <radialGradient id="glass-light-0" gradientUnits="userSpaceOnUse" cx="307" cy="472" r="41">
+      <stop offset="0%" stop-color="#e4f8ff" stop-opacity=".30" />
+      <stop offset="65%" stop-color="#e4f8ff" stop-opacity=".10" />
+      <stop offset="100%" stop-color="#e4f8ff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glass-light-1" gradientUnits="userSpaceOnUse" cx="389" cy="502" r="46">
+      <stop offset="0%" stop-color="#f8faff" stop-opacity=".30" />
+      <stop offset="65%" stop-color="#f8faff" stop-opacity=".10" />
+      <stop offset="100%" stop-color="#f8faff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glass-light-2" gradientUnits="userSpaceOnUse" cx="535" cy="409" r="56">
+      <stop offset="0%" stop-color="#f9fbff" stop-opacity=".30" />
+      <stop offset="65%" stop-color="#f9fbff" stop-opacity=".10" />
+      <stop offset="100%" stop-color="#f9fbff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glass-light-3" gradientUnits="userSpaceOnUse" cx="642" cy="352" r="40">
+      <stop offset="0%" stop-color="#fffdf5" stop-opacity=".30" />
+      <stop offset="65%" stop-color="#fffdf5" stop-opacity=".10" />
+      <stop offset="100%" stop-color="#fffdf5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mesh" gradientUnits="userSpaceOnUse" x1="235" y1="0" x2="790" y2="0">
+      <stop offset="0%" stop-color="#245f9c" stop-opacity="1" />
+      <stop offset="30%" stop-color="#445c94" stop-opacity="1" />
+      <stop offset="49%" stop-color="#4b5181" stop-opacity="1" />
+      <stop offset="73%" stop-color="#387580" stop-opacity="1" />
+      <stop offset="100%" stop-color="#198775" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="ridge" gradientUnits="userSpaceOnUse" x1="268" y1="0" x2="758" y2="0">
+      <stop offset="0%" stop-color="#add8fc" stop-opacity="1" />
+      <stop offset="15%" stop-color="#d0ddff" stop-opacity="1" />
+      <stop offset="24%" stop-color="#e1cee5" stop-opacity="1" />
+      <stop offset="36%" stop-color="#ffbf9e" stop-opacity="1" />
+      <stop offset="56%" stop-color="#ffddb5" stop-opacity="1" />
+      <stop offset="77%" stop-color="#eff9d9" stop-opacity="1" />
+      <stop offset="100%" stop-color="#b2f6e4" stop-opacity="1" />
+    </linearGradient>
+    <radialGradient id="node-1-halo" gradientUnits="userSpaceOnUse" cx="320.2" cy="497.8" r="46">
+      <stop offset="0%" stop-color="#2b78b1" stop-opacity=".68" />
+      <stop offset="36%" stop-color="#2b78b1" stop-opacity=".38" />
+      <stop offset="65%" stop-color="#2b78b1" stop-opacity=".12" />
+      <stop offset="100%" stop-color="#2b78b1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="node-1-fill" gradientUnits="userSpaceOnUse" cx="320.2" cy="497.8" r="12">
+      <stop offset="0%" stop-color="#2b78b1" stop-opacity="1" />
+      <stop offset="78%" stop-color="#2b78b1" stop-opacity="1" />
+      <stop offset="100%" stop-color="#26689c" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="node-2-halo" gradientUnits="userSpaceOnUse" cx="426.2" cy="505.1" r="46">
+      <stop offset="0%" stop-color="#f78e35" stop-opacity=".68" />
+      <stop offset="36%" stop-color="#f78e35" stop-opacity=".38" />
+      <stop offset="65%" stop-color="#f78e35" stop-opacity=".12" />
+      <stop offset="100%" stop-color="#f78e35" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="node-2-fill" gradientUnits="userSpaceOnUse" cx="426.2" cy="505.1" r="12">
+      <stop offset="0%" stop-color="#f78e35" stop-opacity="1" />
+      <stop offset="78%" stop-color="#f78e35" stop-opacity="1" />
+      <stop offset="100%" stop-color="#e47c32" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="node-3-halo" gradientUnits="userSpaceOnUse" cx="559.1" cy="412.8" r="46">
+      <stop offset="0%" stop-color="#f59441" stop-opacity=".68" />
+      <stop offset="36%" stop-color="#f59441" stop-opacity=".38" />
+      <stop offset="65%" stop-color="#f59441" stop-opacity=".12" />
+      <stop offset="100%" stop-color="#f59441" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="node-3-fill" gradientUnits="userSpaceOnUse" cx="559.1" cy="412.8" r="12">
+      <stop offset="0%" stop-color="#f59441" stop-opacity="1" />
+      <stop offset="78%" stop-color="#f59441" stop-opacity="1" />
+      <stop offset="100%" stop-color="#e27c32" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="node-4-halo" gradientUnits="userSpaceOnUse" cx="663.4" cy="372.6" r="46">
+      <stop offset="0%" stop-color="#36aa98" stop-opacity=".68" />
+      <stop offset="36%" stop-color="#36aa98" stop-opacity=".38" />
+      <stop offset="65%" stop-color="#36aa98" stop-opacity=".12" />
+      <stop offset="100%" stop-color="#36aa98" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="node-4-fill" gradientUnits="userSpaceOnUse" cx="663.4" cy="372.6" r="12">
+      <stop offset="0%" stop-color="#36aa98" stop-opacity="1" />
+      <stop offset="78%" stop-color="#36aa98" stop-opacity="1" />
+      <stop offset="100%" stop-color="#268f82" stop-opacity="1" />
+    </radialGradient>
+  </defs>
+  <g id="Hexagon" inkscape:label="Hexagon" inkscape:groupmode="layer">
+    <path id="badge-face" d="M486 118 Q512 103 538 118 L837 290 Q863.5 305.5 863.5 336 L863.5 688 Q863.5 718.5 837 734 L538 906 Q512 921 486 906 L187 734 Q160.5 718.5 160.5 688 L160.5 336 Q160.5 305.5 187 290 Z" fill="url(#porcelain)" stroke="none" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="rounded-rim" d="M486 118 Q512 103 538 118 L837 290 Q863.5 305.5 863.5 336 L863.5 688 Q863.5 718.5 837 734 L538 906 Q512 921 486 906 L187 734 Q160.5 718.5 160.5 688 L160.5 336 Q160.5 305.5 187 290 Z" fill="none" stroke="url(#enamel)" stroke-width="19.7" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <g id="Reflection" inkscape:label="Reflection" inkscape:groupmode="layer">
+    <path id="reflected-wave" d="M258 523 L332 495 L715 387 L752 449 Q769 479 781 507 C785 516 778 523 767 519 C699 491 638 498 566 538 C499 575 441 607 380 607 C324 607 281 585 246 554 Q237 546 248 534 Z" fill="url(#reflection)" stroke="none" stroke-width="1" opacity="0.31" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="reflection-fade" d="M258 523 L332 495 L715 387 L752 449 Q769 479 781 507 C785 516 778 523 767 519 C699 491 638 498 566 538 C499 575 441 607 380 607 C324 607 281 585 246 554 Q237 546 248 534 Z" fill="url(#shade)" stroke="none" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+    <circle id="reflected-light-0-spot" cx="321" cy="545" r="72" fill="url(#reflected-light-0)" />
+    <circle id="reflected-light-1-spot" cx="430" cy="550" r="85" fill="url(#reflected-light-1)" />
+    <circle id="reflected-light-2-spot" cx="548" cy="471" r="92" fill="url(#reflected-light-2)" />
+    <circle id="reflected-light-3-spot" cx="682" cy="436" r="88" fill="url(#reflected-light-3)" />
+  </g>
+  <g id="Cycle-arrows" inkscape:label="Cycle arrows" inkscape:groupmode="layer">
+    <path id="upper-left-arrow" d="M586 310 C494 256 384 283 335.5 389.5 L323.7 380.7 L330.1 423.8 L361.8 394.8 L347.6 394.7 C387 305 486 258 586 310 Z" fill="url(#return)" stroke="none" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="lower-right-arrow" d="M481 593 C556 614 638 579 673.6 502.8 L686.5 512.5 L678.9 468.5 L647.7 498.4 L661.8 498 C634 562 560 612 481 593 Z" fill="url(#forward)" stroke="none" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <g id="Manifold" inkscape:label="Manifold" inkscape:groupmode="layer">
+    <path id="lower-edge" d="M236 494 Q229 485 240 477 L283 444 Q291.5 437 301 444 C344 474 399 480 453 443 C516 397.5 552 340 614 323 C650 312 686 319 714 332 Q725 337 730 346 L789 452 C792 459 787 469 779 465 C704 433 641 432 570 481 C497 528 449 576 372 574.5 C315 574 266 535 236 494 Z" fill="url(#thickness)" stroke="url(#edge)" stroke-width="3.6" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="wave-face" d="M236 494 Q229 485 240 477 L283 444 Q291.5 437 301 444 C344 474 399 480 453 443 C516 397.5 552 340 614 323 C650 312 686 319 714 332 Q725 337 730 346 L789 452 C791 457 787 461 780 458 C704 425 640 423 568 474 C496 521 448 568 373 566.5 C314 566 267 528 235 489 Z" fill="url(#surface)" stroke="none" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="wave-light" d="M236 494 Q229 485 240 477 L283 444 Q291.5 437 301 444 C344 474 399 480 453 443 C516 397.5 552 340 614 323 C650 312 686 319 714 332 Q725 337 730 346 L789 452 C791 457 787 461 780 458 C704 425 640 423 568 474 C496 521 448 568 373 566.5 C314 566 267 528 235 489 Z" fill="url(#glass)" stroke="none" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+    <circle id="glass-light-0-spot" cx="307" cy="472" r="41" fill="url(#glass-light-0)" />
+    <circle id="glass-light-1-spot" cx="389" cy="502" r="46" fill="url(#glass-light-1)" />
+    <circle id="glass-light-2-spot" cx="535" cy="409" r="56" fill="url(#glass-light-2)" />
+    <circle id="glass-light-3-spot" cx="642" cy="352" r="40" fill="url(#glass-light-3)" />
+    <path id="crest-sheen" d="M518 392 C588 327 638 313 686 331 C719 375 670 421 655 435 Q607 442 572 467 Z" fill="url(#glint)" stroke="none" stroke-width="1" opacity="0.19" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="left-sheen" d="M237 490 L287 446 C328 481 381 479 427 461 C369 505 310 479 287 455 Z" fill="#ffffff" stroke="none" stroke-width="1" opacity="0.13" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <g id="Surface-grid" inkscape:label="Surface grid" inkscape:groupmode="layer">
+    <path id="section-01" d="M266 521 Q295 484 323 457" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-02" d="M302 548 Q329 498 351 468" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-03" d="M338 561 L377 470" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-04" d="M374 566 L403 467" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-05" d="M409 563 L428 458" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-06" d="M446 551 L451 445" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-07" d="M480 533 L475 427" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-08" d="M512 512 L496 409" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-09" d="M543 491 L519 387" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-10" d="M573 471 L542 366" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-11" d="M603 453 L564 349" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-12" d="M635 441 L588 333" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-13" d="M668 434 L613 324" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-14" d="M699 434 L640 319" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-15" d="M731 440 L668 319" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="section-16" d="M763 451 L694 325" fill="none" stroke="url(#mesh)" stroke-width="1.35" opacity="0.34" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="contour-1" d="M250 469 C289 520 346 558 430 535 C516 513 595 376 734 414 Q759 421 779 435" fill="none" stroke="url(#mesh)" stroke-width="1.45" opacity="0.37" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="contour-2" d="M269 456 C319 520 390 530 470 481 C553 430 627 331 757 397" fill="none" stroke="url(#mesh)" stroke-width="1.45" opacity="0.37" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="contour-3" d="M284 445 C344 501 412 510 496 433 C575 360 641 313 743 367" fill="none" stroke="url(#mesh)" stroke-width="1.45" opacity="0.37" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="front-highlight" d="M236 490 C267 528 314 566 373 566.5 C448 568 496 521 568 474 C640 423 704 425 780 458 Q789 461 789 454" fill="none" stroke="url(#glint)" stroke-width="2.9" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="outer-contour" d="M236 494 Q229 485 240 477 L283 444 Q291.5 437 301 444 C344 474 399 480 453 443 C516 397.5 552 340 614 323 C650 312 686 319 714 332 Q725 337 730 346 L789 452 C792 459 787 469 779 465 C704 433 641 432 570 481 C497 528 449 576 372 574.5 C315 574 266 535 236 494 Z" fill="none" stroke="url(#edge)" stroke-width="3.5" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <g id="Ridge-and-nodes" inkscape:label="Ridge and nodes" inkscape:groupmode="layer">
+    <path id="ridge-22" d="M268 458 C283 475 304 491 320.2 497.8 C352 514 388 519 426.2 505.1 C482 487 512 443 559.1 412.8 C595 389 633 373.6 663.4 372.6 Q710 371 755 396" fill="none" stroke="url(#ridge)" stroke-width="22" opacity="0.04" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="ridge-14" d="M268 458 C283 475 304 491 320.2 497.8 C352 514 388 519 426.2 505.1 C482 487 512 443 559.1 412.8 C595 389 633 373.6 663.4 372.6 Q710 371 755 396" fill="none" stroke="url(#ridge)" stroke-width="14" opacity="0.08" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="ridge-9" d="M268 458 C283 475 304 491 320.2 497.8 C352 514 388 519 426.2 505.1 C482 487 512 443 559.1 412.8 C595 389 633 373.6 663.4 372.6 Q710 371 755 396" fill="none" stroke="url(#ridge)" stroke-width="9" opacity="0.11" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="ridge-4.6" d="M268 458 C283 475 304 491 320.2 497.8 C352 514 388 519 426.2 505.1 C482 487 512 443 559.1 412.8 C595 389 633 373.6 663.4 372.6 Q710 371 755 396" fill="none" stroke="url(#ridge)" stroke-width="4.6" opacity="0.95" stroke-linejoin="round" stroke-linecap="round" />
+    <g id="node-1" inkscape:label="node 1">
+      <circle id="node-1-glow" cx="320.2" cy="497.8" r="46" fill="url(#node-1-halo)" />
+      <circle id="node-1-ring" cx="320.2" cy="497.8" r="16.8" fill="#fcfdff" />
+      <circle id="node-1-center" cx="320.2" cy="497.8" r="12.15" fill="url(#node-1-fill)" />
+    </g>
+    <g id="node-2" inkscape:label="node 2">
+      <circle id="node-2-glow" cx="426.2" cy="505.1" r="46" fill="url(#node-2-halo)" />
+      <circle id="node-2-ring" cx="426.2" cy="505.1" r="16.8" fill="#fcfdff" />
+      <circle id="node-2-center" cx="426.2" cy="505.1" r="12.15" fill="url(#node-2-fill)" />
+    </g>
+    <g id="node-3" inkscape:label="node 3">
+      <circle id="node-3-glow" cx="559.1" cy="412.8" r="46" fill="url(#node-3-halo)" />
+      <circle id="node-3-ring" cx="559.1" cy="412.8" r="16.8" fill="#fcfdff" />
+      <circle id="node-3-center" cx="559.1" cy="412.8" r="12.15" fill="url(#node-3-fill)" />
+    </g>
+    <g id="node-4" inkscape:label="node 4">
+      <circle id="node-4-glow" cx="663.4" cy="372.6" r="46" fill="url(#node-4-halo)" />
+      <circle id="node-4-ring" cx="663.4" cy="372.6" r="16.8" fill="#fcfdff" />
+      <circle id="node-4-center" cx="663.4" cy="372.6" r="12.15" fill="url(#node-4-fill)" />
+    </g>
+  </g>
+  <g id="Wordmark" inkscape:label="Wordmark" inkscape:groupmode="layer">
+    <text id="realm" x="0" y="0" transform="translate(305 746.2) scale(.970 1.018)" letter-spacing="-1.15" font-family="Arial" font-weight="700" font-style="italic" font-size="160" fill="#142335">realm</text>
+  </g>
+</svg>
