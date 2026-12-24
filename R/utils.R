@@ -273,6 +273,173 @@ check_single_cluster <- function(
   )
 }
 
+make_unit_matrix_op <- function(object, sparse_threshold = 0.25) {
+  is_sp <- methods::is(object, "sparseMatrix")
+  n <- nrow(object)
+  g <- ncol(object)
+  if (n < 3L || g < 2L) {
+    thisutils::log_message(
+      "{.arg object} must have at least 3 observations and 2 features",
+      message_type = "error"
+    )
+  }
+  use_sparse <- FALSE
+  if (is_sp) {
+    X_sp <- methods::as(object, "dgCMatrix")
+    density <- length(X_sp@x) / (as.double(n) * as.double(g))
+    use_sparse <- density < sparse_threshold
+  }
+  if (use_sparse) {
+    mu <- as.numeric(Matrix::colMeans(X_sp))
+    X_sq <- X_sp
+    X_sq@x <- X_sq@x * X_sq@x
+    col_sq <- as.numeric(Matrix::colSums(X_sq))
+    total_sq <- max(sum(col_sq) - as.double(n) * sum(mu * mu), 0.0)
+    rms <- sqrt(total_sq / as.double(n)) + 1e-12
+    inv_rms <- 1.0 / rms
+    norm2 <- total_sq * (inv_rms * inv_rms)
+    return(list(
+      is_sparse = TRUE,
+      n = n,
+      g = g,
+      rownames = rownames(X_sp),
+      colnames = colnames(X_sp),
+      X_sp = X_sp,
+      mu = mu,
+      rms = rms,
+      inv_rms = inv_rms,
+      norm2 = norm2,
+      mm_xw = function(W) {
+        W_mat <- as.matrix(W)
+        shift <- as.numeric(crossprod(mu, W_mat))
+        sweep(as.matrix(X_sp %*% W_mat), 2L, shift, "-") * inv_rms
+      },
+      mm_xtz = function(Z) {
+        Z_mat <- as.matrix(Z)
+        (as.matrix(Matrix::crossprod(X_sp, Z_mat)) -
+          tcrossprod(mu, colSums(Z_mat))) *
+          inv_rms
+      },
+      sub_mm_xw = function(cols, W) {
+        W_mat <- as.matrix(W)
+        Xs <- X_sp[, cols, drop = FALSE]
+        mu_s <- mu[cols]
+        shift <- as.numeric(crossprod(mu_s, W_mat))
+        sweep(as.matrix(Xs %*% W_mat), 2L, shift, "-") * inv_rms
+      },
+      gram = function() {
+        Cg <- (as.matrix(Matrix::crossprod(X_sp)) -
+          as.double(n) * tcrossprod(mu)) *
+          (inv_rms * inv_rms)
+        0.5 * (Cg + t(Cg))
+      },
+      svd_sub = function(cols, dv, s_seed) {
+        Xs <- X_sp[, cols, drop = FALSE]
+        mu_s <- mu[cols]
+        set.seed(as.integer(s_seed))
+        if (
+          dv < as.integer(0.45 * min(n, length(cols))) &&
+            min(n, length(cols)) > 40L
+        ) {
+          sv <- irlba::irlba(
+            Xs,
+            nv = dv,
+            nu = dv,
+            center = mu_s,
+            scale = rep(rms, length(cols))
+          )
+          list(u = sv$u, d = sv$d, v = sv$v)
+        } else {
+          Xd <- sweep(as.matrix(Xs), 2L, mu_s, "-") * inv_rms
+          sv_full <- svd(Xd, nu = dv, nv = dv)
+          list(
+            u = sv_full$u,
+            d = sv_full$d[seq_len(dv)],
+            v = sv_full$v
+          )
+        }
+      },
+      svd_all = function(dv, s_seed) {
+        set.seed(as.integer(s_seed))
+        if (dv < as.integer(0.45 * min(n, g)) && min(n, g) > 40L) {
+          sv <- irlba::irlba(
+            X_sp,
+            nv = dv,
+            nu = dv,
+            center = mu,
+            scale = rep(rms, g)
+          )
+          list(u = sv$u, d = sv$d, v = sv$v)
+        } else {
+          Xd <- sweep(as.matrix(X_sp), 2L, mu, "-") * inv_rms
+          sv_full <- svd(Xd, nu = dv, nv = dv)
+          list(
+            u = sv_full$u,
+            d = sv_full$d[seq_len(dv)],
+            v = sv_full$v
+          )
+        }
+      }
+    ))
+  }
+
+  X_raw <- thisutils::as_matrix(object)
+  storage.mode(X_raw) <- "double"
+  Xc <- sweep(X_raw, 2L, colMeans(X_raw), "-")
+  rms <- sqrt(mean(rowSums(Xc * Xc))) + 1e-12
+  X_unit <- Xc / rms
+  list(
+    is_sparse = FALSE,
+    n = n,
+    g = g,
+    rownames = rownames(X_raw),
+    colnames = colnames(X_raw),
+    X_unit = X_unit,
+    rms = rms,
+    inv_rms = 1.0 / rms,
+    norm2 = sum(X_unit * X_unit),
+    mm_xw = function(W) X_unit %*% W,
+    mm_xtz = function(Z) crossprod(X_unit, Z),
+    sub_mm_xw = function(cols, W) X_unit[, cols, drop = FALSE] %*% W,
+    gram = function() {
+      Cg <- crossprod(X_unit)
+      0.5 * (Cg + t(Cg))
+    },
+    svd_sub = function(cols, dv, s_seed) {
+      Xs <- X_unit[, cols, drop = FALSE]
+      set.seed(as.integer(s_seed))
+      if (
+        dv < as.integer(0.45 * min(n, length(cols))) &&
+          min(n, length(cols)) > 40L
+      ) {
+        sv <- irlba::irlba(Xs, nv = dv, nu = dv)
+        list(u = sv$u, d = sv$d, v = sv$v)
+      } else {
+        sv_full <- svd(Xs, nu = dv, nv = dv)
+        list(
+          u = sv_full$u,
+          d = sv_full$d[seq_len(dv)],
+          v = sv_full$v
+        )
+      }
+    },
+    svd_all = function(dv, s_seed) {
+      set.seed(as.integer(s_seed))
+      if (dv < as.integer(0.45 * min(n, g)) && min(n, g) > 40L) {
+        sv <- irlba::irlba(X_unit, nv = dv, nu = dv)
+        list(u = sv$u, d = sv$d, v = sv$v)
+      } else {
+        sv_full <- svd(X_unit, nu = dv, nv = dv)
+        list(
+          u = sv_full$u,
+          d = sv_full$d[seq_len(dv)],
+          v = sv_full$v
+        )
+      }
+    }
+  )
+}
+
 unit_median_degree <- function(A) {
   deg <- Matrix::rowSums(A)
   pos <- deg[deg > 1e-12]
@@ -288,8 +455,9 @@ estimate_spatial_weight_multiscale <- function(
   C_gram = NULL,
   seed = 11L
 ) {
-  n <- nrow(X_unit)
-  g <- ncol(X_unit)
+  is_op <- is.list(X_unit) && !is.null(X_unit$sub_mm_xw)
+  n <- if (is_op) X_unit$n else nrow(X_unit)
+  g <- if (is_op) X_unit$g else ncol(X_unit)
   if (n < 6L || g < 4L) {
     out <- lapply(As_list, function(...) {
       list(a_cv = 0.0, r2_self = 0.5, omega = 0.0, lam = 3.5)
@@ -310,7 +478,14 @@ estimate_spatial_weight_multiscale <- function(
       Cg <- 0.5 * (Cg + t(Cg))
       eg <- eigen(Cg, symmetric = TRUE)
       V_sub <- eg$vectors[, seq_len(dv), drop = FALSE]
+      if (is_op) {
+        return(X_unit$sub_mm_xw(cols, V_sub))
+      }
       return(X_unit[, cols, drop = FALSE] %*% V_sub)
+    }
+    if (is_op) {
+      sv <- X_unit$svd_sub(cols, dv, s_seed)
+      return(sweep(sv$u, 2L, sv$d, "*"))
     }
     Xs <- X_unit[, cols, drop = FALSE]
     set.seed(as.integer(s_seed))
@@ -437,24 +612,19 @@ estimate_spatial_weight <- function(
   cores = 8L
 ) {
   cpp_set_num_threads(thisutils::detect_cores(max_threads = cores))
-  X_raw <- thisutils::as_matrix(object)
-  storage.mode(X_raw) <- "double"
   cm <- as.matrix(coords)
   storage.mode(cm) <- "double"
-  n <- nrow(X_raw)
-  g <- ncol(X_raw)
+  n <- nrow(object)
+  g <- ncol(object)
   if (nrow(cm) != n) {
     thisutils::log_message(
       "{.arg coords} must have the same number of rows as {.arg object}",
       message_type = "error"
     )
   }
-  Xc <- sweep(X_raw, 2L, colMeans(X_raw), "-")
-  rms <- sqrt(mean(rowSums(Xc * Xc))) + 1e-12
-  X_unit <- Xc / rms
+  unit_op <- make_unit_matrix_op(object)
   C_gram <- if (n >= 2L * g && g <= 2200L) {
-    Cg <- crossprod(X_unit)
-    0.5 * (Cg + t(Cg))
+    unit_op$gram()
   } else {
     NULL
   }
@@ -495,7 +665,7 @@ estimate_spatial_weight <- function(
     )
   }
   res_all <- estimate_spatial_weight_multiscale(
-    X_unit,
+    unit_op,
     As_list,
     C_gram = C_gram,
     seed = as.integer(seed)
