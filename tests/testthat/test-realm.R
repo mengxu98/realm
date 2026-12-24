@@ -472,3 +472,46 @@ test_that("realm v4 components and ablation flags work cleanly", {
     expect_true(ra$energy_monotone && ra$cg_converged)
   }
 })
+
+test_that("realm sparse implicit-centering matches dense input", {
+  set.seed(17L)
+  n <- 220L
+  g <- 120L
+  coords <- cbind(
+    stats::rnorm(n, ifelse(seq_len(n) <= n / 2L, 0, 4), 0.6),
+    stats::rnorm(n, 0, 0.6)
+  )
+  X_sp <- Matrix::rsparsematrix(n, g, density = 0.08)
+  X_sp[seq_len(n / 2L), seq_len(15L)] <- abs(
+    X_sp[seq_len(n / 2L), seq_len(15L)]
+  ) +
+    1.0
+  X_sp <- methods::as(Matrix::drop0(X_sp), "dgCMatrix")
+  rownames(X_sp) <- paste0("C", seq_len(n))
+  colnames(X_sp) <- paste0("G", seq_len(g))
+  X_dn <- as.matrix(X_sp)
+
+  op_sp <- realm:::make_unit_matrix_op(X_sp)
+  op_dn <- realm:::make_unit_matrix_op(X_dn)
+  expect_true(op_sp$is_sparse)
+  expect_false(op_dn$is_sparse)
+  expect_equal(op_sp$norm2, op_dn$norm2, tolerance = 1e-10)
+  W <- matrix(stats::rnorm(g * 6L), nrow = g, ncol = 6L)
+  Z <- matrix(stats::rnorm(n * 6L), nrow = n, ncol = 6L)
+  expect_equal(op_sp$mm_xw(W), op_dn$mm_xw(W), tolerance = 1e-10)
+  expect_equal(op_sp$mm_xtz(Z), op_dn$mm_xtz(Z), tolerance = 1e-10)
+  expect_equal(op_sp$gram(), op_dn$gram(), tolerance = 1e-10)
+
+  est_sp <- estimate_spatial_weight(X_sp, coords, seed = 11L, cores = 2L)
+  est_dn <- estimate_spatial_weight(X_dn, coords, seed = 11L, cores = 2L)
+  expect_equal(est_sp$omega, est_dn$omega, tolerance = 1e-5)
+  expect_equal(est_sp$lam, est_dn$lam, tolerance = 1e-5)
+
+  r_sp <- realm(X_sp, coords = coords, d = 10L, seed = 11L, cores = 2L)
+  r_dn <- realm(X_dn, coords = coords, d = 10L, seed = 11L, cores = 2L)
+  expect_true(r_sp$energy_monotone && r_sp$cg_converged)
+  expect_equal(dim(r_sp$embedding), c(n, 10L))
+  expect_equal(rownames(r_sp$embedding), rownames(X_sp))
+  expect_equal(rownames(r_sp$gene_basis), colnames(X_sp))
+  expect_equal(r_sp$energy_final, r_dn$energy_final, tolerance = 1e-3)
+})

@@ -133,21 +133,11 @@ realm.default <- function(
     "cpp_serial"
   }
 
-  X_raw <- thisutils::as_matrix(object)
-  storage.mode(X_raw) <- "double"
-  n <- nrow(X_raw)
-  g <- ncol(X_raw)
-  if (n < 3L || g < 2L) {
-    thisutils::log_message(
-      "{.arg object} must have at least 3 observations and 2 features",
-      message_type = "error"
-    )
-  }
+  unit_op <- make_unit_matrix_op(object)
+  n <- unit_op$n
+  g <- unit_op$g
   d_eff <- min(as.integer(d), n - 1L, g)
-  Xc <- sweep(X_raw, 2L, colMeans(X_raw), "-")
-  rms <- sqrt(mean(rowSums(Xc * Xc))) + 1e-12
-  X_unit <- Xc / rms
-  x_norm2 <- sum(X_unit * X_unit)
+  x_norm2 <- unit_op$norm2
 
   is_auto_omega <- is.character(omega) &&
     length(omega) == 1L &&
@@ -223,11 +213,10 @@ realm.default <- function(
   C_gram <- NULL
   set.seed(as.integer(seed))
   if (n >= 2L * g && g <= 512L) {
-    C_gram <- crossprod(X_unit)
-    C_gram <- 0.5 * (C_gram + t(C_gram))
+    C_gram <- unit_op$gram()
     eg0 <- eigen(C_gram, symmetric = TRUE)
     V0 <- eg0$vectors[, seq_len(d_pca), drop = FALSE]
-    Z_pca <- X_unit %*% V0
+    Z_pca <- unit_op$mm_xw(V0)
     for (j in seq_len(ncol(Z_pca))) {
       im <- which.max(abs(Z_pca[, j]))
       if (Z_pca[im, j] < 0.0) {
@@ -236,12 +225,8 @@ realm.default <- function(
       }
     }
     sv0 <- list(v = V0)
-  } else if (d_pca < as.integer(0.45 * min(n, g)) && min(n, g) > 40L) {
-    sv0 <- irlba::irlba(X_unit, nv = d_pca, nu = d_pca)
-    Z_pca <- sweep(sv0$u, 2L, sv0$d, "*")
   } else {
-    sv_full <- svd(X_unit, nu = d_pca, nv = d_pca)
-    sv0 <- list(u = sv_full$u, d = sv_full$d[seq_len(d_pca)], v = sv_full$v)
+    sv0 <- unit_op$svd_all(d_pca, as.integer(seed))
     Z_pca <- sweep(sv0$u, 2L, sv0$d, "*")
   }
 
@@ -295,7 +280,7 @@ realm.default <- function(
         as.numeric(spatial_gate_eta) > 0.0
     ) {
       est_ms <- estimate_spatial_weight_multiscale(
-        X_unit,
+        unit_op,
         As_list,
         C_gram = C_gram,
         seed = as.integer(seed)
@@ -398,7 +383,7 @@ realm.default <- function(
   }
 
   W_g <- sv0$v[, seq_len(d_eff), drop = FALSE]
-  XWg0_t <- t(X_unit %*% W_g)
+  XWg0_t <- t(unit_op$mm_xw(W_g))
   tol0 <- if (isTRUE(inexact_cg) && n_rounds > 1L) {
     max(as.numeric(cg_tol), 5e-4)
   } else {
@@ -415,8 +400,8 @@ realm.default <- function(
   }
   p_sch <- as.numeric(schatten_p)
 
-  W_g <- polar_orthonormal(crossprod(X_unit, t(Z_cur_t)))
-  XWg_cur_t <- t(X_unit %*% W_g)
+  W_g <- polar_orthonormal(unit_op$mm_xtz(t(Z_cur_t)))
+  XWg_cur_t <- t(unit_op$mm_xw(W_g))
   total_cg_iters <- as.integer(s0_res$total_iters)
 
   Zd0_t <- cpp_deg_normalize_cached(cache, wu_cur, Z_cur_t)
@@ -739,8 +724,8 @@ realm.default <- function(
       W_next <- W_g
       XWg_next_t <- XWg_cur_t
       if (isTRUE(update_basis)) {
-        W_next <- polar_orthonormal(crossprod(X_unit, t(Z_next_t)))
-        XWg_next_t <- t(X_unit %*% W_next)
+        W_next <- polar_orthonormal(unit_op$mm_xtz(t(Z_next_t)))
+        XWg_next_t <- t(unit_op$mm_xw(W_next))
       }
 
       P_next_t <- P_cur_t
@@ -1008,14 +993,14 @@ realm.default <- function(
     )
   }
 
-  if (!is.null(rownames(X_raw))) {
-    rownames(emb) <- rownames(X_raw)
-    rownames(core_emb) <- rownames(X_raw)
+  if (!is.null(unit_op$rownames)) {
+    rownames(emb) <- unit_op$rownames
+    rownames(core_emb) <- unit_op$rownames
   }
   colnames(emb) <- paste0("REALM_", seq_len(d_eff))
   colnames(core_emb) <- paste0("REALM_", seq_len(d_eff))
-  if (!is.null(colnames(X_raw))) {
-    rownames(W_g) <- colnames(X_raw)
+  if (!is.null(unit_op$colnames)) {
+    rownames(W_g) <- unit_op$colnames
   }
   colnames(W_g) <- paste0("REALM_", seq_len(d_eff))
 
@@ -1026,7 +1011,7 @@ realm.default <- function(
   expr_affinity_out <- NULL
   spat_affinity_out <- NULL
   if (isTRUE(return_graphs)) {
-    cell_names <- rownames(X_raw)
+    cell_names <- unit_op$rownames
     dim_names <- if (!is.null(cell_names)) {
       list(cell_names, cell_names)
     } else {
