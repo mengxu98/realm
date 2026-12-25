@@ -92,6 +92,18 @@
 <span><span class="co"># Expression matrix (cells x genes) with or without spatial coordinates</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/realm.html">realm</a></span><span class="op">(</span><span class="va">X</span>, coords <span class="op">=</span> <span class="va">coords</span>, d <span class="op">=</span> <span class="fl">20L</span><span class="op">)</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/realm.html">realm</a></span><span class="op">(</span><span class="va">X</span>, coords <span class="op">=</span> <span class="cn">NULL</span>, d <span class="op">=</span> <span class="fl">20L</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="cross-language-consistency-with-python-py-realm">
+<strong>Cross-Language Consistency with Python (<code>py-realm</code>)</strong><a class="anchor" aria-label="anchor" href="#cross-language-consistency-with-python-py-realm"></a>
+</h2>
+<p>Both <code>realm</code> and <code>py-realm</code> share the same C++17 solver (<code>realm_core.cpp</code>, <code>realm_kernels.h</code>) and are verified on a shared deterministic regression fixture under a two-layer standard:</p>
+<ul>
+<li>
+<strong>Fixed graphs &amp; explicit <code>omega</code> / <code>lam</code></strong>: embeddings align within PCG tolerance (Procrustes relative error <code>&lt; 1e-4</code>), preserving 15-NN neighborhoods and downstream Leiden partitions.</li>
+<li>
+<strong>Auto-calibrated mode (<code>omega = "auto"</code>, <code>lam = "auto"</code>)</strong>: two-fold Noise2Self cross-fitting uses language-native RNGs, so exact coordinate equality is not promised; verify monotone energy, PCG convergence, local k-NN overlap, and downstream clustering consistency.</li>
+</ul>
 <p>Full documentation is available in the <a href="https://mengxu98.github.io/realm/reference/index.html">function reference</a>.</p>
 </div>
 </div>
