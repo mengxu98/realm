@@ -58,10 +58,10 @@
 #' `dgCMatrix` objects.
 #' @param inexact_cg Whether to use staged PCG residual tolerances across
 #' rounds.
-#' @param mixed_precision_pcg Whether to use mixed-precision AVX2 Jacobi-PCG
+#' @param mixed_precision_pcg Whether to use mixed-precision Jacobi-PCG
 #' with double-precision outer energy verification.
-#' @param dual_readout Post-iteration spectral readout mode (`"zm_z"` or
-#' `"none"`).
+#' @param dual_readout Post-iteration spectral readout mode (`"zm_z"`,
+#' `"zm_xwg"`, or `"none"`).
 #' @param alpha_temper Spectral tempering exponent applied in readout.
 #'
 #' @return A list containing `embedding`, `core_embedding`, `gene_basis`,
@@ -188,7 +188,7 @@ realm.default <- function(
   dual_mode <- tolower(trimws(as.character(dual_readout)[1L]))
   if (!(dual_mode %in% c("zm_z", "zm_xwg", "none"))) {
     thisutils::log_message(
-      "{.arg dual_readout} must be 'zm_z', 'zm_xwg', or 'none'",
+      "{.arg dual_readout} must be {.val zm_z}, {.val zm_xwg}, or {.val none}",
       message_type = "error"
     )
   }
@@ -212,7 +212,8 @@ realm.default <- function(
   d_pca <- min(max(20L, d_eff), n - 1L, g)
   C_gram <- NULL
   set.seed(as.integer(seed))
-  if (n >= 2L * g && g <= 512L) {
+  gram_limit <- if (isTRUE(unit_op$is_sparse)) 2200L else 512L
+  if (n >= 2L * g && g <= gram_limit) {
     C_gram <- unit_op$gram()
     eg0 <- eigen(C_gram, symmetric = TRUE)
     V0 <- eg0$vectors[, seq_len(d_pca), drop = FALSE]

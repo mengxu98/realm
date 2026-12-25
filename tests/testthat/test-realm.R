@@ -150,8 +150,8 @@ test_that("subspace basis matches QR and handles rank-deficient inputs", {
   Z1_t <- matrix(stats::rnorm(12L * 300L), nrow = 12L, ncol = 300L)
   Z2_t <- Z1_t +
     0.15 * matrix(stats::rnorm(12L * 300L), nrow = 12L, ncol = 300L)
-  b1 <- realm:::subspace_basis(Z1_t, 12L)
-  b2 <- realm:::subspace_basis(Z2_t, 12L)
+  b1 <- subspace_basis(Z1_t, 12L)
+  b2 <- subspace_basis(Z2_t, 12L)
   cross_fast <- b2$rot %*%
     tcrossprod(b2$centered_t, b1$centered_t) %*%
     t(b1$rot)
@@ -165,7 +165,7 @@ test_that("subspace basis matches QR and handles rank-deficient inputs", {
 
   Z_rd <- Z1_t
   Z_rd[12L, ] <- Z_rd[1L, ]
-  b_rd <- realm:::subspace_basis(Z_rd, 12L)
+  b_rd <- subspace_basis(Z_rd, 12L)
   expect_equal(b_rd$rot, diag(12L))
   expect_equal(dim(b_rd$centered_t), c(12L, 300L))
 })
@@ -414,7 +414,7 @@ test_that("realm omega = 'auto' estimates adaptive Noise2Self spatial weight", {
   expect_true(r_ns$energy_monotone)
 })
 
-test_that("realm v4 components and ablation flags work cleanly", {
+test_that("realm adaptive components and ablation flags work cleanly", {
   dat <- make_synthetic_spatial(n = 240L, g = 80L, seed = 7L)
   r_full <- realm(
     dat$X,
@@ -491,8 +491,8 @@ test_that("realm sparse implicit-centering matches dense input", {
   colnames(X_sp) <- paste0("G", seq_len(g))
   X_dn <- as.matrix(X_sp)
 
-  op_sp <- realm:::make_unit_matrix_op(X_sp)
-  op_dn <- realm:::make_unit_matrix_op(X_dn)
+  op_sp <- make_unit_matrix_op(X_sp)
+  op_dn <- make_unit_matrix_op(X_dn)
   expect_true(op_sp$is_sparse)
   expect_false(op_dn$is_sparse)
   expect_equal(op_sp$norm2, op_dn$norm2, tolerance = 1e-10)

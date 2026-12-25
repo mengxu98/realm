@@ -17,7 +17,7 @@ build_local_affinity_graph(
 
 \item{k}{Neighborhood size. Default is \code{15L}.}
 
-\item{seed}{Random seed for approximate k-NN above 15,000 observations.
+\item{seed}{Random seed for approximate k-NN above 8,192 observations.
 Default is \code{11L}.}
 
 \item{local_bandwidth}{Whether to use local self-tuning Gaussian bandwidths.
