@@ -203,12 +203,13 @@ realm(
 
 - mixed_precision_pcg:
 
-  Whether to use mixed-precision AVX2 Jacobi-PCG with double-precision
-  outer energy verification.
+  Whether to use mixed-precision Jacobi-PCG with double-precision outer
+  energy verification.
 
 - dual_readout:
 
-  Post-iteration spectral readout mode (`"zm_z"` or `"none"`).
+  Post-iteration spectral readout mode (`"zm_z"`, `"zm_xwg"`, or
+  `"none"`).
 
 - alpha_temper:
 

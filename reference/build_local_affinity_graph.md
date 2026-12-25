@@ -29,7 +29,7 @@ build_local_affinity_graph(
 
 - seed:
 
-  Random seed for approximate k-NN above 15,000 observations. Default is
+  Random seed for approximate k-NN above 8,192 observations. Default is
   `11L`.
 
 - local_bandwidth:
