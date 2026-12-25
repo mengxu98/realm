@@ -9,7 +9,7 @@
 #' @md
 #' @param embedding Numeric matrix of shape `(n, d)`.
 #' @param k Neighborhood size. Default is `15L`.
-#' @param seed Random seed for approximate k-NN above 15,000 observations.
+#' @param seed Random seed for approximate k-NN above 8,192 observations.
 #' Default is `11L`.
 #' @param local_bandwidth Whether to use local self-tuning Gaussian bandwidths.
 #' Default is `TRUE`.

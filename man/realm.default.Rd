@@ -135,11 +135,11 @@ graphs (\code{affinity}, \code{expression_affinity}, and \code{spatial_affinity}
 \item{inexact_cg}{Whether to use staged PCG residual tolerances across
 rounds.}
 
-\item{mixed_precision_pcg}{Whether to use mixed-precision AVX2 Jacobi-PCG
+\item{mixed_precision_pcg}{Whether to use mixed-precision Jacobi-PCG
 with double-precision outer energy verification.}
 
-\item{dual_readout}{Post-iteration spectral readout mode (\code{"zm_z"} or
-\code{"none"}).}
+\item{dual_readout}{Post-iteration spectral readout mode (\code{"zm_z"},
+\code{"zm_xwg"}, or \code{"none"}).}
 
 \item{alpha_temper}{Spectral tempering exponent applied in readout.}
 
