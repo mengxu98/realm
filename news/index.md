@@ -1,5 +1,11 @@
 # Changelog
 
+## realm 0.5.0
+
+- **feat**: Add local reconstruction-noise-aware spatial KL temperature
+  modulation (`spatial_noise_kappa = 1.5`) inside the iterative affinity
+  update.
+
 ## realm 0.4.0
 
 - **feat**: Add unsupervised two-fold cross-fit spatial calibration

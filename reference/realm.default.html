@@ -11,7 +11,7 @@ coordinates."><meta property="og:image" content="https://mengxu98.github.io/real
 
     <a class="navbar-brand me-2" href="../index.html">realm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,6 +71,7 @@ coordinates.</p>
 <span>  schatten_p <span class="op">=</span> <span class="fl">1.5</span>,</span>
 <span>  schatten_kappa_lam <span class="op">=</span> <span class="fl">0.07</span>,</span>
 <span>  spatial_gate_eta <span class="op">=</span> <span class="fl">2.5</span>,</span>
+<span>  spatial_noise_kappa <span class="op">=</span> <span class="fl">1.5</span>,</span>
 <span>  freeze_p <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  max_iters <span class="op">=</span> <span class="fl">6L</span>,</span>
 <span>  energy_tol <span class="op">=</span> <span class="fl">5e-05</span>,</span>
@@ -178,6 +179,11 @@ subspaces.</p></dd>
 <dt id="arg-spatial-gate-eta">spatial_gate_eta<a class="anchor" aria-label="anchor" href="#arg-spatial-gate-eta"></a></dt>
 <dd><p>SNR-calibrated damping scale for per-cell spatial
 trust gates.</p></dd>
+
+
+<dt id="arg-spatial-noise-kappa">spatial_noise_kappa<a class="anchor" aria-label="anchor" href="#arg-spatial-noise-kappa"></a></dt>
+<dd><p>Non-negative scale for local reconstruction-noise
+spatial KL temperature modulation. Set to <code>0</code> for uniform temperature.</p></dd>
 
 
 <dt id="arg-freeze-p">freeze_p<a class="anchor" aria-label="anchor" href="#arg-freeze-p"></a></dt>
