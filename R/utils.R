@@ -309,6 +309,15 @@ make_unit_matrix_op <- function(object, sparse_threshold = 0.25) {
       rms = rms,
       inv_rms = inv_rms,
       norm2 = norm2,
+      row_norm2 = function() {
+        pmax(
+          as.numeric(Matrix::rowSums(X_sq)) -
+            2.0 * as.numeric(X_sp %*% mu) +
+            sum(mu * mu),
+          0.0
+        ) *
+          (inv_rms * inv_rms)
+      },
       mm_xw = function(W) {
         W_mat <- as.matrix(W)
         shift <- as.numeric(crossprod(mu, W_mat))
@@ -398,6 +407,7 @@ make_unit_matrix_op <- function(object, sparse_threshold = 0.25) {
     rms = rms,
     inv_rms = 1.0 / rms,
     norm2 = sum(X_unit * X_unit),
+    row_norm2 = function() rowSums(X_unit * X_unit),
     mm_xw = function(W) X_unit %*% W,
     mm_xtz = function(Z) crossprod(X_unit, Z),
     sub_mm_xw = function(cols, W) X_unit[, cols, drop = FALSE] %*% W,

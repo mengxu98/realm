@@ -23,6 +23,7 @@
   schatten_p = 1.5,
   schatten_kappa_lam = 0.07,
   spatial_gate_eta = 2.5,
+  spatial_noise_kappa = 1.5,
   freeze_p = FALSE,
   max_iters = 6L,
   energy_tol = 5e-05,
@@ -91,6 +92,9 @@ subspaces.}
 
 \item{spatial_gate_eta}{SNR-calibrated damping scale for per-cell spatial
 trust gates.}
+
+\item{spatial_noise_kappa}{Non-negative scale for local reconstruction-noise
+spatial KL temperature modulation. Set to \code{0} for uniform temperature.}
 
 \item{freeze_p}{Whether to keep initial group memberships fixed across
 rounds.}

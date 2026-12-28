@@ -1,8 +1,8 @@
 Type: Package
 Package: realm
 Title: Reciprocal Embedding and Affinity Learning on Manifolds
-Version: 0.4.0
-Date: 2026-12-22
+Version: 0.5.0
+Date: 2026-12-28
 Authors@R:
     person(given = "Meng", family = "Xu", email = "mengxu98@qq.com", role = c("aut", "cre"), comment = c(ORCID = "0000-0002-8300-1054"))
 Maintainer: Meng Xu <mengxu98@qq.com>

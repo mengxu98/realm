@@ -153,8 +153,8 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_gibbs_cached
-Rcpp::NumericVector cpp_gibbs_cached(SEXP cache_ptr, bool is_spatial, const Rcpp::NumericMatrix& Z_deg_t, Rcpp::Nullable<Rcpp::NumericMatrix> P_t_nullable, double lam, double b_m, double eta_m);
-RcppExport SEXP _realm_cpp_gibbs_cached(SEXP cache_ptrSEXP, SEXP is_spatialSEXP, SEXP Z_deg_tSEXP, SEXP P_t_nullableSEXP, SEXP lamSEXP, SEXP b_mSEXP, SEXP eta_mSEXP) {
+Rcpp::NumericVector cpp_gibbs_cached(SEXP cache_ptr, bool is_spatial, const Rcpp::NumericMatrix& Z_deg_t, Rcpp::Nullable<Rcpp::NumericMatrix> P_t_nullable, double lam, double b_m, double eta_m, Rcpp::Nullable<Rcpp::NumericVector> node_temp_nullable);
+RcppExport SEXP _realm_cpp_gibbs_cached(SEXP cache_ptrSEXP, SEXP is_spatialSEXP, SEXP Z_deg_tSEXP, SEXP P_t_nullableSEXP, SEXP lamSEXP, SEXP b_mSEXP, SEXP eta_mSEXP, SEXP node_temp_nullableSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -165,7 +165,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< double >::type lam(lamSEXP);
     Rcpp::traits::input_parameter< double >::type b_m(b_mSEXP);
     Rcpp::traits::input_parameter< double >::type eta_m(eta_mSEXP);
-    rcpp_result_gen = Rcpp::wrap(cpp_gibbs_cached(cache_ptr, is_spatial, Z_deg_t, P_t_nullable, lam, b_m, eta_m));
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::NumericVector> >::type node_temp_nullable(node_temp_nullableSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_gibbs_cached(cache_ptr, is_spatial, Z_deg_t, P_t_nullable, lam, b_m, eta_m, node_temp_nullable));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -183,8 +184,8 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_edge_energy_cached
-double cpp_edge_energy_cached(SEXP cache_ptr, const Rcpp::NumericVector& wu, const Rcpp::NumericVector& we, Rcpp::Nullable<Rcpp::NumericVector> ws_nullable, const Rcpp::NumericMatrix& Z_t, Rcpp::Nullable<Rcpp::NumericMatrix> P_t_nullable, double omega, double lam, double eta_e, double eta_s, double b_e, double b_s);
-RcppExport SEXP _realm_cpp_edge_energy_cached(SEXP cache_ptrSEXP, SEXP wuSEXP, SEXP weSEXP, SEXP ws_nullableSEXP, SEXP Z_tSEXP, SEXP P_t_nullableSEXP, SEXP omegaSEXP, SEXP lamSEXP, SEXP eta_eSEXP, SEXP eta_sSEXP, SEXP b_eSEXP, SEXP b_sSEXP) {
+double cpp_edge_energy_cached(SEXP cache_ptr, const Rcpp::NumericVector& wu, const Rcpp::NumericVector& we, Rcpp::Nullable<Rcpp::NumericVector> ws_nullable, const Rcpp::NumericMatrix& Z_t, Rcpp::Nullable<Rcpp::NumericMatrix> P_t_nullable, double omega, double lam, double eta_e, double eta_s, double b_e, double b_s, Rcpp::Nullable<Rcpp::NumericVector> node_temp_s_nullable);
+RcppExport SEXP _realm_cpp_edge_energy_cached(SEXP cache_ptrSEXP, SEXP wuSEXP, SEXP weSEXP, SEXP ws_nullableSEXP, SEXP Z_tSEXP, SEXP P_t_nullableSEXP, SEXP omegaSEXP, SEXP lamSEXP, SEXP eta_eSEXP, SEXP eta_sSEXP, SEXP b_eSEXP, SEXP b_sSEXP, SEXP node_temp_s_nullableSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -200,7 +201,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< double >::type eta_s(eta_sSEXP);
     Rcpp::traits::input_parameter< double >::type b_e(b_eSEXP);
     Rcpp::traits::input_parameter< double >::type b_s(b_sSEXP);
-    rcpp_result_gen = Rcpp::wrap(cpp_edge_energy_cached(cache_ptr, wu, we, ws_nullable, Z_t, P_t_nullable, omega, lam, eta_e, eta_s, b_e, b_s));
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::NumericVector> >::type node_temp_s_nullable(node_temp_s_nullableSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_edge_energy_cached(cache_ptr, wu, we, ws_nullable, Z_t, P_t_nullable, omega, lam, eta_e, eta_s, b_e, b_s, node_temp_s_nullable));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -397,9 +399,9 @@ static const R_CallMethodDef CallEntries[] = {
     {"_realm_cpp_fast_louvain_csr", (DL_FUNC) &_realm_cpp_fast_louvain_csr, 6},
     {"_realm_cpp_deg_normalize_cached", (DL_FUNC) &_realm_cpp_deg_normalize_cached, 3},
     {"_realm_cpp_edge_median_energy_cached", (DL_FUNC) &_realm_cpp_edge_median_energy_cached, 4},
-    {"_realm_cpp_gibbs_cached", (DL_FUNC) &_realm_cpp_gibbs_cached, 7},
+    {"_realm_cpp_gibbs_cached", (DL_FUNC) &_realm_cpp_gibbs_cached, 8},
     {"_realm_cpp_blend_weights", (DL_FUNC) &_realm_cpp_blend_weights, 3},
-    {"_realm_cpp_edge_energy_cached", (DL_FUNC) &_realm_cpp_edge_energy_cached, 12},
+    {"_realm_cpp_edge_energy_cached", (DL_FUNC) &_realm_cpp_edge_energy_cached, 13},
     {"_realm_cpp_macro_smoothness_cached", (DL_FUNC) &_realm_cpp_macro_smoothness_cached, 4},
     {"_realm_cpp_macro_p_obj_from_d2_cached", (DL_FUNC) &_realm_cpp_macro_p_obj_from_d2_cached, 10},
     {"_realm_cpp_macro_stats_omp", (DL_FUNC) &_realm_cpp_macro_stats_omp, 2},

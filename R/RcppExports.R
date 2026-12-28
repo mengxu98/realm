@@ -41,16 +41,16 @@ cpp_edge_median_energy_cached <- function(cache_ptr, Zd_t, lam, is_spatial) {
     .Call(`_realm_cpp_edge_median_energy_cached`, cache_ptr, Zd_t, lam, is_spatial)
 }
 
-cpp_gibbs_cached <- function(cache_ptr, is_spatial, Z_deg_t, P_t_nullable, lam, b_m, eta_m) {
-    .Call(`_realm_cpp_gibbs_cached`, cache_ptr, is_spatial, Z_deg_t, P_t_nullable, lam, b_m, eta_m)
+cpp_gibbs_cached <- function(cache_ptr, is_spatial, Z_deg_t, P_t_nullable, lam, b_m, eta_m, node_temp_nullable = NULL) {
+    .Call(`_realm_cpp_gibbs_cached`, cache_ptr, is_spatial, Z_deg_t, P_t_nullable, lam, b_m, eta_m, node_temp_nullable)
 }
 
 cpp_blend_weights <- function(w_cur, w_cand, alpha) {
     .Call(`_realm_cpp_blend_weights`, w_cur, w_cand, alpha)
 }
 
-cpp_edge_energy_cached <- function(cache_ptr, wu, we, ws_nullable, Z_t, P_t_nullable, omega, lam, eta_e, eta_s, b_e, b_s) {
-    .Call(`_realm_cpp_edge_energy_cached`, cache_ptr, wu, we, ws_nullable, Z_t, P_t_nullable, omega, lam, eta_e, eta_s, b_e, b_s)
+cpp_edge_energy_cached <- function(cache_ptr, wu, we, ws_nullable, Z_t, P_t_nullable, omega, lam, eta_e, eta_s, b_e, b_s, node_temp_s_nullable = NULL) {
+    .Call(`_realm_cpp_edge_energy_cached`, cache_ptr, wu, we, ws_nullable, Z_t, P_t_nullable, omega, lam, eta_e, eta_s, b_e, b_s, node_temp_s_nullable)
 }
 
 cpp_macro_smoothness_cached <- function(cache_ptr, is_spatial, w, P_t) {

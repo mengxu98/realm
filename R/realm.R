@@ -32,6 +32,8 @@
 #' @param schatten_kappa_lam Relative dispersion scale anchored to `lam`.
 #' @param spatial_gate_eta SNR-calibrated damping scale for per-cell spatial
 #' trust gates.
+#' @param spatial_noise_kappa Non-negative scale for local reconstruction-noise
+#' spatial KL temperature modulation. Set to `0` for uniform temperature.
 #' @param freeze_p Whether to keep initial group memberships fixed across
 #' rounds.
 #' @param max_iters Total recorded states including initialization (round 0).
@@ -95,6 +97,7 @@ realm.default <- function(
   schatten_p = 1.5,
   schatten_kappa_lam = 0.07,
   spatial_gate_eta = 2.5,
+  spatial_noise_kappa = 1.5,
   freeze_p = FALSE,
   max_iters = 6L,
   energy_tol = 5e-5,
@@ -422,6 +425,28 @@ realm.default <- function(
   }
 
   snr_scale <- min(max((r2_self - 0.14) / 0.05, 0.0), 1.0)
+  node_temp_s <- NULL
+  kappa_noise <- as.numeric(spatial_noise_kappa)
+  if (
+    has_spatial &&
+      isTRUE(update_edges) &&
+      (n_rounds > 1L) &&
+      is.finite(kappa_noise) &&
+      (kappa_noise > 0.0) &&
+      (snr_scale < 1.0 - 1e-12)
+  ) {
+    resid_i <- pmax(
+      unit_op$row_norm2() -
+        2.0 * colSums(Z_cur_t * XWg_cur_t) +
+        colSums(Z_cur_t * Z_cur_t),
+      0.0
+    )
+    med_r <- stats::median(resid_i)
+    if (is.finite(med_r) && med_r > 1e-12) {
+      v_rel <- pmin(pmax(resid_i / med_r, 0.25), 3.0)
+      node_temp_s <- as.numeric(1.0 + kappa_noise * (1.0 - snr_scale) * v_rel)
+    }
+  }
   gate_active <- (as.numeric(spatial_gate_eta) > 0.0) &&
     has_spatial &&
     (omega_eff > 1e-6) &&
@@ -534,7 +559,8 @@ realm.default <- function(
       eta_e,
       eta_s,
       b_e,
-      b_s
+      b_s,
+      node_temp_s
     )
     e_gate <- if (gate_active) {
       eta_w_fixed * bern_kl_sum(w_cell, omega_eff)
@@ -634,7 +660,16 @@ realm.default <- function(
           eta_e
         )
         ws_cand <- if (has_spatial) {
-          cpp_gibbs_cached(cache, TRUE, Zd_t, P_cur_t, lam_eff, b_s, eta_s)
+          cpp_gibbs_cached(
+            cache,
+            TRUE,
+            Zd_t,
+            P_cur_t,
+            lam_eff,
+            b_s,
+            eta_s,
+            node_temp_s
+          )
         } else {
           NULL
         }
