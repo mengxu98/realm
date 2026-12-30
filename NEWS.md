@@ -1,7 +1,9 @@
 # realm 0.5.0
 
-* **feat**: Add local reconstruction-noise-aware spatial KL temperature modulation
-  (`spatial_noise_kappa = 1.5`) inside the iterative affinity update.
+* **feat**: Account for local noise when updating spatial affinities.
+* **fix**: Make R and Python results reproducible across thread counts.
+* **fix**: Align labeled coordinates and preserve user-modified graphs when refitting.
+* **perf**: Reduce memory use on large expression matrices.
 
 # realm 0.4.0
 
@@ -19,9 +21,7 @@
   Seurat objects.
 * **feat**: Set `return_graphs = TRUE` to return the learned sparse affinity graphs
   (`affinity`, `expression_affinity` and `spatial_affinity`).
-* **feat**: Build local affinity graphs with `build_local_affinity_graph()`, diffuse
-  embeddings with `diffuse_embedding()` and test spatial coherence with
-  `check_single_cluster()`.
+* **feat**: Build local affinity graphs with `build_local_affinity_graph()`.
 * **perf**: Speed up neighbor search and the sparse solver. Set `inexact_cg = TRUE` to
   use progressive solver tolerances on large inputs.
 

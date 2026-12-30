@@ -9,7 +9,7 @@
 \arguments{
 \item{x}{A \code{realm_logo} object.}
 
-\item{...}{Additional arguments passed to \link[base:cat]{base::cat}.}
+\item{...}{Additional parameters to other functions.}
 }
 \value{
 Invisibly returns \code{x}.

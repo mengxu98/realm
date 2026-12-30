@@ -22,15 +22,17 @@ pak::pak("mengxu98/realm")
 
 ## **Quick Start**
 
-``` r
+Use a dense or sparse cell-by-gene expression matrix. Match the optional coordinates to its row order.
+
+```r
 library(realm)
-
-# Seurat object (spatial or scRNA-seq)
-obj <- realm(seurat_object, d = 20L)
-
-# Expression matrix (cells x genes) with or without spatial coordinates
-res <- realm(X, coords = coords, d = 20L)
-res <- realm(X, coords = NULL, d = 20L)
+i <- 0:256
+X <- outer(i, 1:48, function(a, b) {
+  ((a * 31 + b * 19 + a * b) %% 149) / 128 + 4 * ((a %/% 86) == (b %% 3))
+})
+xy <- cbind(i %% 17, i %/% 17)
+fit <- realm(X, coords = xy)
+dim(fit$embedding)
 ```
 
-Full documentation is available in the [function reference](https://mengxu98.github.io/realm/reference/index.html).
+For non-spatial matrix input, call `realm(X)`. For a Seurat object, `realm(obj)` returns the object with a new reduction. See the [function reference](https://mengxu98.github.io/realm/reference/index.html).

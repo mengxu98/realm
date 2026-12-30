@@ -1,4 +1,4 @@
-#' @title Run REALM Iterative Affine-Regularized Manifold Learning
+#' @title Run Reciprocal Embedding and Affinity Learning on Manifolds
 #'
 #' @description
 #' Computes a low-dimensional manifold representation by minimizing the REALM
@@ -7,7 +7,7 @@
 #' @md
 #' @param object A numeric matrix, sparse `dgCMatrix` (cells by genes), or a
 #' `Seurat` object.
-#' @param ... Additional arguments passed to methods.
+#' @param ... Additional parameters to other functions.
 #'
 #' @return
 #' For matrix inputs, a list containing `embedding` (cells by `d`), `gene_basis`

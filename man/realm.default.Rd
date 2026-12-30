@@ -52,7 +52,8 @@
 \code{Seurat} object.}
 
 \item{coords}{Optional numeric matrix of spatial coordinates (cells by 2 or
-3). Set to \code{NULL} or \code{omega = 0} for non-spatial scRNA-seq mode.}
+3). Named rows are matched to named observations and must be unique.
+Otherwise use input order. Set to \code{NULL} or \code{omega = 0} for non-spatial scRNA-seq mode.}
 
 \item{d}{Target embedding dimension.}
 
@@ -147,7 +148,7 @@ with double-precision outer energy verification.}
 
 \item{alpha_temper}{Spectral tempering exponent applied in readout.}
 
-\item{...}{Additional arguments passed to methods.}
+\item{...}{Additional parameters to other functions.}
 }
 \value{
 A list containing \code{embedding}, \code{core_embedding}, \code{gene_basis},
@@ -159,10 +160,16 @@ Executes iterative manifold learning directly on a cell-by-gene expression
 matrix (dense numeric matrix or sparse \code{dgCMatrix}) with optional spatial
 coordinates.
 }
+\details{
+For reproducible fits across languages, match the ordered matrix, storage
+format, coordinates, seed, options and native build. The iteration budget
+includes initialization. The default permits up to five updates.
+Dense packing of sparse expression data is limited to 256 MiB.
+}
 \examples{
 set.seed(1)
-X <- matrix(rnorm(80 * 30), nrow = 80, ncol = 30)
-coords <- matrix(rnorm(80 * 2), nrow = 80, ncol = 2)
+X <- matrix(stats::rnorm(80 * 30), nrow = 80, ncol = 30)
+coords <- matrix(stats::rnorm(80 * 2), nrow = 80, ncol = 2)
 res <- realm(X, coords = coords, d = 6L, max_iters = 3L)
 dim(res$embedding)
 }

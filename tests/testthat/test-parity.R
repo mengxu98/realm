@@ -65,3 +65,38 @@ test_that("realm matches deterministic parity fixture (spatial)", {
   expect_equal(stats::median(dists), 4.725518, tolerance = 1e-3)
   expect_equal(unname(stats::quantile(dists, 0.9)), 5.070504, tolerance = 1e-3)
 })
+
+test_that("native auto calibration and signed scores match the shared fixture", {
+  i <- seq_len(127L)
+  x <- outer(i, seq_len(73L), function(a, b) {
+    ((a * 109 + b * 71 + (a * b) %% 241) %% 257 - 128) / 128
+  })
+  xy <- cbind(i %% 97, i %/% 97)
+  xy[seq(1L, 127L, 17L), ] <- 0
+  fit <- realm(
+    x,
+    coords = xy,
+    d = 8L,
+    seed = 29L,
+    cores = 2L,
+    max_iters = 3L,
+    return_graphs = TRUE
+  )
+  expect_identical(
+    c(fit$k_macro, fit$k_spat_eff, fit$omega_eff),
+    c(3, 15, 0.65)
+  )
+  graphs <- list(fit$affinity, fit$expression_affinity, fit$spatial_affinity)
+  expect_identical(
+    vapply(graphs, function(g) length(g@x), integer(1)),
+    c(4156L, 2504L, 2034L)
+  )
+  expected <- c(
+    -2.0860008325375357,
+    0.3534906794550038,
+    -1.1877066641353637,
+    1.9804486207467482,
+    1.0108586081588655
+  )
+  expect_lte(max(abs(fit$embedding[seq(1L, 127L, 31L), 1L] - expected)), 1e-12)
+})

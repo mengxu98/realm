@@ -24,15 +24,15 @@
 \item{object}{A numeric matrix, sparse \code{dgCMatrix} (cells by genes), or a
 \code{Seurat} object.}
 
-\item{assay}{Assay name to use. Defaults to \link[SeuratObject:DefaultAssay]{SeuratObject::DefaultAssay}.}
+\item{assay}{Assay name to use. Defaults to \code{\link[SeuratObject:DefaultAssay]{SeuratObject::DefaultAssay()}}.}
 
 \item{layer}{Expression layer or slot name. Default is \code{"data"}.}
 
 \item{features}{Character vector of features to model. Defaults to
-\link[SeuratObject:VariableFeatures]{SeuratObject::VariableFeatures} if available, otherwise all features.}
+\code{\link[SeuratObject:VariableFeatures]{SeuratObject::VariableFeatures()}} if available, otherwise all features.}
 
 \item{coords}{Optional numeric matrix of spatial coordinates (cells by 2 or
-3).}
+3). Named rows must match the cell names. Unnamed rows use cell order.}
 
 \item{image}{Optional spatial image or FOV name in the \code{Seurat} object.}
 
@@ -52,13 +52,15 @@
 \item{verbose}{Whether to print structured progress messages via
 \code{\link[thisutils:log_message]{thisutils::log_message()}}.}
 
-\item{...}{Additional arguments passed to methods.}
+\item{...}{Additional parameters to other functions.}
 }
 \value{
 The input \code{Seurat} object with \code{object[[reduction_name]]} populated,
 and optional learned affinity graphs (\verb{<reduction_name>_affinity},
 \verb{<reduction_name>_expression_affinity}, \verb{<reduction_name>_spatial_affinity})
-stored when \code{return_graphs = TRUE} is passed via \code{...}.
+stored when \code{return_graphs = TRUE} is passed via \code{...}. Refitting the same
+reduction updates only unchanged graphs previously stored by this method.
+Move conflicting graphs or choose another reduction name before exporting.
 }
 \description{
 Extracts log-normalized expression (Seurat v5 layers or v4 slots) and spatial

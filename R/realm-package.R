@@ -2,6 +2,7 @@
 #'
 #' @useDynLib realm, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
+#' @importClassesFrom Matrix dgCMatrix
 #'
 #' @description
 #' Iterative manifold learning for spatial and single-cell transcriptomics,
@@ -11,7 +12,7 @@
 #'
 #' @author Meng Xu (Maintainer), \email{mengxu98@qq.com}
 #'
-#' @source \url{https://mengxu98.github.io/realm/}
+#' @source <https://mengxu98.github.io/realm/>
 #'
 #' @md
 #' @docType package
@@ -23,11 +24,11 @@
 #'
 #' @description
 #' The realm logo, using ASCII or Unicode characters.
-#' Use [cli::ansi_strip] to remove ANSI styling.
+#' Use [cli::ansi_strip()] to remove ANSI styling.
 #'
 #' @md
 #' @param unicode Unicode symbols on UTF-8 platforms.
-#' Default is [cli::is_utf8_output].
+#' Default is [cli::is_utf8_output()].
 #'
 #' @return
 #' A character vector with class `realm_logo`.
@@ -85,7 +86,7 @@ realm_logo <- function(unicode = cli::is_utf8_output()) {
 #'
 #' @md
 #' @param x A `realm_logo` object.
-#' @param ... Additional arguments passed to [base::cat].
+#' @param ... Additional parameters to other functions.
 #'
 #' @return Invisibly returns `x`.
 #'

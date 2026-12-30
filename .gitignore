@@ -7,8 +7,5 @@ src/*.dll
 .RData
 .Rproj.user/
 docs/
-.DS_Store
-.claude
-.codex
-.codegraph
 .env
+.env.*

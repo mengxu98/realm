@@ -50,5 +50,3 @@ reference:
 - contents:
   - estimate_spatial_weight
   - build_local_affinity_graph
-  - diffuse_embedding
-  - check_single_cluster

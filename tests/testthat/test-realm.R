@@ -56,7 +56,6 @@ test_that("realm non-spatial scRNA-seq mode works without coordinates", {
 })
 
 test_that("realm.Seurat integrates cleanly with Seurat v4/v5 objects", {
-  skip_if_not_installed("SeuratObject")
   dat <- make_synthetic_spatial(n = 180L, g = 60L, seed = 13L)
   counts <- Matrix::Matrix(pmax(round(exp(t(dat$X) * 0.2)), 0), sparse = TRUE)
   obj <- SeuratObject::CreateSeuratObject(counts = counts)
@@ -94,6 +93,60 @@ test_that("realm.Seurat integrates cleanly with Seurat v4/v5 objects", {
   expect_true("realm_affinity" %in% SeuratObject::Graphs(obj_g))
   expect_true("realm_expression_affinity" %in% SeuratObject::Graphs(obj_g))
   expect_true("realm_spatial_affinity" %in% SeuratObject::Graphs(obj_g))
+  for (key in list("", "bad key", NA_character_, c("a", "b"))) {
+    expect_error(realm(obj_g, reduction_name = key), "reduction_name")
+  }
+  expect_error(realm(obj_g, spatial_key = "realm"), "reduction_name")
+  replaced <- unserialize(serialize(obj_g, NULL))
+  graph <- replaced[["realm_affinity"]]
+  graph@x <- graph@x * 0.5
+  replaced[["realm_affinity"]] <- graph
+  expect_error(
+    realm(replaced, d = 10L, return_graphs = TRUE, verbose = FALSE),
+    "already in use"
+  )
+  kept <- realm(replaced, d = 10L, verbose = FALSE)
+  expect_identical(SeuratObject::Graphs(kept), "realm_affinity")
+  expect_identical(kept[["realm_affinity"]], graph)
+  expect_error(realm(obj_g, spatial_key = "missing"), "spatial_key")
+  expect_error(realm(obj_g, image = "missing"), "image")
+  xy <- dat$coords[180:1, ]
+  reordered <- realm(obj_g, coords = xy, d = 10L, verbose = FALSE)
+  expect_identical(SeuratObject::Embeddings(reordered, "realm"), emb)
+  rownames(xy)[1] <- "unknown"
+  expect_error(realm(obj_g, coords = xy), "coords")
+  expect_length(SeuratObject::Graphs(obj_g), 3L)
+  other <- realm(
+    obj_g,
+    reduction_name = "other",
+    reduction_key = "OTHER_",
+    d = 10L,
+    return_graphs = TRUE,
+    verbose = FALSE
+  )
+  plain <- realm(
+    other,
+    d = 10L,
+    omega = 0,
+    return_graphs = TRUE,
+    verbose = FALSE
+  )
+  expect_setequal(
+    setdiff(SeuratObject::Graphs(plain), SeuratObject::Graphs(obj_g)),
+    paste0("other_", c("affinity", "expression_affinity", "spatial_affinity"))
+  )
+  expect_false("realm_spatial_affinity" %in% SeuratObject::Graphs(plain))
+  expect_length(SeuratObject::Graphs(plain), 5L)
+  clean <- realm(plain, d = 10L, verbose = FALSE)
+  expect_length(SeuratObject::Graphs(clean), 3L)
+  expect_identical(clean[["other_affinity"]], other[["other_affinity"]])
+  obj[["realm_affinity"]] <- obj_g[["realm_affinity"]]
+  expect_error(
+    realm(obj, d = 10L, return_graphs = TRUE, verbose = FALSE),
+    "already in use"
+  )
+  untouched <- realm(obj, d = 10L, verbose = FALSE)
+  expect_identical(untouched[["realm_affinity"]], obj[["realm_affinity"]])
 })
 
 test_that("realm return_graphs exports symmetric positive learned affinity graphs", {
@@ -145,29 +198,29 @@ test_that("realm_logo returns printable logo object", {
   expect_output(print(lg))
 })
 
-test_that("subspace basis matches QR and handles rank-deficient inputs", {
-  set.seed(41L)
-  Z1_t <- matrix(stats::rnorm(12L * 300L), nrow = 12L, ncol = 300L)
-  Z2_t <- Z1_t +
-    0.15 * matrix(stats::rnorm(12L * 300L), nrow = 12L, ncol = 300L)
-  b1 <- subspace_basis(Z1_t, 12L)
-  b2 <- subspace_basis(Z2_t, 12L)
-  cross_fast <- b2$rot %*%
-    tcrossprod(b2$centered_t, b1$centered_t) %*%
-    t(b1$rot)
-  delta_fast <- sqrt(max(0.0, 1.0 - sum(cross_fast * cross_fast) / 12.0))
-
-  q1 <- qr.Q(qr(sweep(t(Z1_t), 2L, rowMeans(Z1_t), "-")))
-  q2 <- qr.Q(qr(sweep(t(Z2_t), 2L, rowMeans(Z2_t), "-")))
-  cross_qr <- crossprod(q2, q1)
-  delta_qr <- sqrt(max(0.0, 1.0 - sum(cross_qr * cross_qr) / 12.0))
-  expect_lt(abs(delta_fast - delta_qr), 1e-12)
-
-  Z_rd <- Z1_t
-  Z_rd[12L, ] <- Z_rd[1L, ]
-  b_rd <- subspace_basis(Z_rd, 12L)
-  expect_equal(b_rd$rot, diag(12L))
-  expect_equal(dim(b_rd$centered_t), c(12L, 300L))
+test_that("fit subspace drift matches QR for full and deficient input ranks", {
+  set.seed(1L)
+  x <- matrix(stats::rnorm(180L * 60L), nrow = 180L)
+  for (input in list(x, x[, rep(1L, 60L)])) {
+    bases <- list()
+    for (rounds in 2:3) {
+      fit <- realm(
+        input,
+        d = 8L,
+        cores = 1L,
+        max_iters = rounds,
+        inexact_cg = FALSE,
+        dual_readout = "none",
+        mixed_precision_pcg = FALSE
+      )
+      expect_false(fit$trajectory$rollback[rounds])
+      bases[[rounds - 1L]] <- qr.Q(qr(scale(fit$core_embedding, scale = FALSE)))
+    }
+    overlap <- crossprod(bases[[1L]], bases[[2L]])
+    delta <- sqrt(max(0, 1 - sum(overlap^2) / 8))
+    expect_gt(delta, 0)
+    expect_equal(fit$trajectory$subspace_delta[3L], delta, tolerance = 1e-12)
+  }
 })
 
 test_that("build_local_affinity_graph constructs symmetric positive dgCMatrix with dimnames", {
@@ -180,95 +233,6 @@ test_that("build_local_affinity_graph constructs symmetric positive dgCMatrix wi
   expect_equal(colnames(A_loc), rownames(dat$X))
   expect_true(all(A_loc@x > 0))
   expect_lt(max(abs(A_loc - Matrix::t(A_loc))), 1e-12)
-})
-
-test_that("diffuse_embedding preserves identity at zero and smooths for positive steps", {
-  dat <- make_synthetic_spatial(n = 180L, g = 60L, seed = 13L)
-  res <- realm(
-    dat$X,
-    coords = dat$coords,
-    d = 10L,
-    seed = 11L,
-    return_graphs = TRUE
-  )
-  Z0 <- diffuse_embedding(res$embedding, res$affinity, omega = 0.0, steps = 2L)
-  Z_zero <- diffuse_embedding(
-    res$embedding,
-    res$affinity,
-    omega = 0.6,
-    steps = 0L
-  )
-  expect_identical(Z0, res$embedding)
-  expect_identical(Z_zero, res$embedding)
-
-  Z_sm <- diffuse_embedding(
-    res$embedding,
-    res$affinity,
-    omega = 0.6,
-    steps = 2L
-  )
-  expect_equal(dim(Z_sm), dim(res$embedding))
-  expect_equal(dimnames(Z_sm), dimnames(res$embedding))
-  expect_true(all(is.finite(Z_sm)))
-  expect_lt(stats::var(as.numeric(Z_sm)), stats::var(as.numeric(res$embedding)))
-  expect_error(diffuse_embedding(
-    res$embedding,
-    res$affinity,
-    omega = 1.5,
-    steps = 1L
-  ))
-  expect_error(diffuse_embedding(
-    res$embedding,
-    res$affinity,
-    omega = 0.6,
-    steps = -1L
-  ))
-})
-
-test_that("check_single_cluster distinguishes linear-gradient null from structured tissue", {
-  set.seed(73L)
-  n <- 240L
-  g <- 50L
-  coords_null <- matrix(stats::runif(n * 2L, 0, 10), nrow = n, ncol = 2L)
-  X_null <- outer(coords_null[, 1L], stats::rnorm(g, 0, 0.8)) +
-    matrix(stats::rnorm(n * g), nrow = n, ncol = g)
-  fake_labels <- rep(1:3, each = n / 3L)
-  g_null <- check_single_cluster(
-    X_null,
-    coords_null,
-    labels = fake_labels,
-    k = 16L,
-    n_permutations = 19L,
-    seed = 11L
-  )
-  expect_true(g_null$is_single_cluster)
-  expect_false(g_null$has_structure)
-  expect_true(all(g_null$labels == 0L))
-
-  dat <- make_synthetic_spatial(n = 240L, g = 60L, seed = 7L)
-  cand_labels <- rep(1:2, each = 120L)
-  g_str <- check_single_cluster(
-    dat$X,
-    dat$coords,
-    labels = cand_labels,
-    k = 16L,
-    n_permutations = 19L,
-    seed = 11L
-  )
-  expect_false(g_str$is_single_cluster)
-  expect_true(g_str$has_structure)
-  expect_identical(g_str$labels, cand_labels)
-
-  g_str_sp <- check_single_cluster(
-    Matrix::Matrix(dat$X, sparse = TRUE),
-    dat$coords,
-    labels = cand_labels,
-    k = 16L,
-    n_permutations = 19L,
-    seed = 11L
-  )
-  expect_equal(g_str$mean_coherence, g_str_sp$mean_coherence, tolerance = 1e-12)
-  expect_equal(g_str$max_coherence, g_str_sp$max_coherence, tolerance = 1e-12)
 })
 
 test_that("realm inexact_cg reduces CG iterations while preserving embedding", {
@@ -490,17 +454,6 @@ test_that("realm sparse implicit-centering matches dense input", {
   rownames(X_sp) <- paste0("C", seq_len(n))
   colnames(X_sp) <- paste0("G", seq_len(g))
   X_dn <- as.matrix(X_sp)
-
-  op_sp <- make_unit_matrix_op(X_sp)
-  op_dn <- make_unit_matrix_op(X_dn)
-  expect_true(op_sp$is_sparse)
-  expect_false(op_dn$is_sparse)
-  expect_equal(op_sp$norm2, op_dn$norm2, tolerance = 1e-10)
-  W <- matrix(stats::rnorm(g * 6L), nrow = g, ncol = 6L)
-  Z <- matrix(stats::rnorm(n * 6L), nrow = n, ncol = 6L)
-  expect_equal(op_sp$mm_xw(W), op_dn$mm_xw(W), tolerance = 1e-10)
-  expect_equal(op_sp$mm_xtz(Z), op_dn$mm_xtz(Z), tolerance = 1e-10)
-  expect_equal(op_sp$gram(), op_dn$gram(), tolerance = 1e-10)
 
   est_sp <- estimate_spatial_weight(X_sp, coords, seed = 11L, cores = 2L)
   est_dn <- estimate_spatial_weight(X_dn, coords, seed = 11L, cores = 2L)

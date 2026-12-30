@@ -8,14 +8,14 @@ realm_logo(unicode = cli::is_utf8_output())
 }
 \arguments{
 \item{unicode}{Unicode symbols on UTF-8 platforms.
-Default is \link[cli:is_utf8_output]{cli::is_utf8_output}.}
+Default is \code{\link[cli:is_utf8_output]{cli::is_utf8_output()}}.}
 }
 \value{
 A character vector with class \code{realm_logo}.
 }
 \description{
 The realm logo, using ASCII or Unicode characters.
-Use \link[cli:ansi_strip]{cli::ansi_strip} to remove ANSI styling.
+Use \code{\link[cli:ansi_strip]{cli::ansi_strip()}} to remove ANSI styling.
 }
 \examples{
 realm_logo()

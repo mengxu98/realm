@@ -2,7 +2,7 @@
 % Please edit documentation in R/generics.R
 \name{realm}
 \alias{realm}
-\title{Run REALM Iterative Affine-Regularized Manifold Learning}
+\title{Run Reciprocal Embedding and Affinity Learning on Manifolds}
 \usage{
 realm(object, ...)
 }
@@ -10,7 +10,7 @@ realm(object, ...)
 \item{object}{A numeric matrix, sparse \code{dgCMatrix} (cells by genes), or a
 \code{Seurat} object.}
 
-\item{...}{Additional arguments passed to methods.}
+\item{...}{Additional parameters to other functions.}
 }
 \value{
 For matrix inputs, a list containing \code{embedding} (cells by \code{d}), \code{gene_basis}
